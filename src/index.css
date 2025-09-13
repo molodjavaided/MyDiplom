@@ -1,0 +1,53 @@
+@font-face {
+  font-family: 'FoglihtenNo06';
+  src: url('fonts/FoglihtenNo06.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FoglihtenNo06';
+  src: url('fonts/FoglihtenNo06.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-primary: 'FoglihtenNo06', sans-serif;
+
+  /* colors */
+  --color-primary: #800080;
+  --color-emerald: #50c878;
+  --color-light-grey: #bbbbbb;
+  --color-text: #333;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-background: #f0ffff;
+
+  /* additional colors */
+  --color-gold: #d4af37;
+  --color-silver: #c0c0c0;
+  --color-platinum: #e5e4e2;
+  --color-diamond: #f0f8ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--color-primary);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
