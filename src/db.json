@@ -1,0 +1,69 @@
+{
+  "users": [
+    {
+      "id": "001",
+      "login": "Dasha",
+      "password": "password",
+      "registeredAt": "2025-09-13",
+      "roleId": 0
+    }
+  ],
+  "roles": [
+    {
+      "id": 0,
+      "name": "admin"
+    },
+    {
+      "id": 1,
+      "name": "customer"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "Кольцо из серебра с камнем",
+      "description": "Кольцо из серебра с камнем",
+      "price": 3500,
+      "imageUrl": "../src/img/products/ring.jpg",
+      "categoryId": 1,
+      "material": "silver",
+      "weight": 18,
+      "inStock": true,
+      "createdAt": "2025-09-13"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Кольца"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "status": "pending",
+      "totalAmount": 0,
+      "createdAt": "2025-09-13"
+    }
+  ],
+  "orderItems": [
+    {
+      "id": 1,
+      "orderId": 1,
+      "productId": 1,
+      "quantity": 1,
+      "price": 3500
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "userId": 1,
+      "productId": 1,
+      "rating": 5,
+      "content": "Отличное качество!",
+      "createdAt": "2023-07-05T09:15:00Z"
+    }
+  ]
+}
