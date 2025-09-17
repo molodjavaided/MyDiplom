@@ -1,18 +1,30 @@
 import { Route, Routes } from "react-router-dom";
 import styled from "styled-components";
+import { Header } from "./components";
+import { ArrowBack } from "./components";
+
+const AppColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 1400px;
+  min-height: 100%;
+  margin: 0 auto;
+`;
 
 const Content = styled.div`
   text-align: center;
   font-size: 3rem;
-  padding: 120px 70px;
+  padding: 90px 70px;
+  background-color: #fff;
 `;
 
-const Header = () => <div>Header</div>;
 const Footer = () => <div>Footer</div>;
 
 function App() {
   return (
-    <div>
+    <AppColumn>
+      <ArrowBack />
       <Header />
       <Content>
         <h1>Будущий магазин</h1>
@@ -22,10 +34,7 @@ function App() {
           <Route path="/register" element={<div>Регистрация</div>} />
           <Route path="/cart" element={<div>Корзина</div>} />
           <Route path="/users" element={<div>Пользователи</div>} />
-          <Route
-            path="/product/:productId"
-            element={<div>Страница товара</div>}
-          />
+          <Route path="/product" element={<div>Страница товара</div>} />
           <Route path="/admin" element={<div>Админ панель</div>} />
           <Route path="/contacts" element={<div>Контакты</div>} />
           <Route path="/admin" element={<div>Админ панель</div>} />
@@ -33,7 +42,7 @@ function App() {
         </Routes>
       </Content>
       <Footer />
-    </div>
+    </AppColumn>
   );
 }
 
