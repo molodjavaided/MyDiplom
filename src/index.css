@@ -6,19 +6,11 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'FoglihtenNo06';
-  src: url('fonts/FoglihtenNo06.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --font-primary: 'FoglihtenNo06', sans-serif;
 
   /* colors */
-  --color-primary: rgb(128, 0, 128, 0.7);
+  --color-primary: #800080;
   --color-emerald: #228b22b3;
   --color-light-grey: #bbbbbb;
   --color-text: #333;
@@ -31,6 +23,11 @@
   --color-silver: #c0c0c0;
   --color-platinum: #e5e4e2;
   --color-diamond: #f0f8ff;
+
+  /* width*/
+  --width-desktop: 1200px;
+  --width-laptop: 768px;
+
 }
 
 * {
@@ -40,7 +37,7 @@
 }
 
 body {
-  font-family: var(--color-primary);
+  font-family: var(--font-primary);
   background-color: var(--color-background);
   color: var(--color-text);
   line-height: 1.5;

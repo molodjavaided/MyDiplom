@@ -31,7 +31,7 @@ export const ArrowBack = styled(ArrowBackContainer)`
   cursor: pointer;
 
   &:hover {
-    background-color: var(--color-silver);
+    background-color: var(--color-platinum);
   }
 
   & > svg {

@@ -6,28 +6,23 @@ import { ArrowBack } from "./components";
 const AppColumn = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  max-width: 1400px;
-  min-height: 100%;
+  max-width: var(--width-desktop);
+  min-height: 200vh;
   margin: 0 auto;
+  padding-top: 150px;
 `;
 
 const Content = styled.div`
-  text-align: center;
-  font-size: 3rem;
-  padding: 90px 70px;
-  background-color: #fff;
+  margin: 0 auto;
+  width: 100%;
 `;
-
-const Footer = () => <div>Footer</div>;
 
 function App() {
   return (
     <AppColumn>
-      <ArrowBack />
       <Header />
+      <ArrowBack />
       <Content>
-        <h1>Будущий магазин</h1>
         <Routes>
           <Route path="/" element={<div>Главная</div>} />
           <Route path="/login" element={<div>Авторизация</div>} />
@@ -37,11 +32,9 @@ function App() {
           <Route path="/product" element={<div>Страница товара</div>} />
           <Route path="/admin" element={<div>Админ панель</div>} />
           <Route path="/contacts" element={<div>Контакты</div>} />
-          <Route path="/admin" element={<div>Админ панель</div>} />
           <Route path="*" element={<div>Ошибка</div>} />
         </Routes>
       </Content>
-      <Footer />
     </AppColumn>
   );
 }

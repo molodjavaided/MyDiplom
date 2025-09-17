@@ -12,6 +12,4 @@ const LogoContainer = ({ className }) => (
   />
 );
 
-export const Logo = styled(LogoContainer)`
-  padding: 20px;
-`;
+export const Logo = styled(LogoContainer)``;

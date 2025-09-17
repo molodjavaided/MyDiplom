@@ -16,7 +16,7 @@ export const Icon = styled(IconContainer)`
   transition: all 0.3s ease-in-out;
 
   &:hover {
-    color: var(--color-black);
+    color: var(--color-platinum);
     transform: scale(110%);
   }
 `;
