@@ -14,7 +14,7 @@ const ControlPanelContainer = ({ className }) => {
       <RightAligned>
         <Icon to="/cart" icon={icons.search} />
         <Icon to="/cart" icon={icons.bag} />
-        <Icon to={"/login"} icon={icons.user} />
+        <Icon to={"/register"} icon={icons.user} />
         <Icon to={"/login"} icon={icons.logOut} />
       </RightAligned>
     </div>

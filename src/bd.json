@@ -1,0 +1,88 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "login": "Dasha",
+      "passwordHash": "password",
+      "email": "test@mail.com",
+      "phone": "+79511116036",
+      "registeredAt": "2025-09-13T12:00:00Z",
+      "lastLoginAt": "2025-09-15T10:30:00Z",
+      "roleId": 0,
+      "isActive": true
+    }
+  ],
+  "roles": [
+    {
+      "id": 0,
+      "name": "admin",
+      "permissions": ["read", "write", "delete", "manage_users"]
+    },
+    {
+      "id": 1,
+      "name": "customer",
+      "permissions": ["read", "purchase"]
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "Кольцо из серебра с камнем",
+      "description": "Кольцо из серебра с камнем 0.5 карат",
+      "price": 3500,
+      "originalPrice": 4200,
+      "discount": 17,
+      "imageUrl": [
+        "../src/img/products/ring.jpg",
+        "../src/img/products/scat.jpg"
+      ],
+      "categoryId": 1,
+      "material": "silver",
+      "purity": "925",
+      "weight": 4.2,
+      "size": 16.5,
+      "inStock": true,
+      "createdAt": "2025-09-10T08:00:00Z",
+      "updatedAt": "2025-09-12T14:30:00Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Кольца",
+      "image": "../src/img/products/ring.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Кулоны",
+      "image": "../src/img/products/scat.jpg"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "status": "pending",
+      "totalAmount": 3500,
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "price": 3500,
+          "title": "Кольцо из серебра с камнем"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "userId": 1,
+      "productId": 1,
+      "rating": 5,
+      "content": "Отличное качество!",
+      "isApproved": true,
+      "createdAt": "2023-07-05T09:15:00Z"
+    }
+  ]
+}

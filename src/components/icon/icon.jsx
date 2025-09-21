@@ -13,7 +13,7 @@ const IconContainer = ({ to = "/", icon, className }) => {
 export const Icon = styled(IconContainer)`
   color: var(--color-silver);
   font-size: 1.5rem;
-  transition: all 0.3s ease-in-out;
+  transition: 0.3s;
 
   &:hover {
     color: var(--color-platinum);

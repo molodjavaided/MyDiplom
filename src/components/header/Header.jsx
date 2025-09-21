@@ -65,7 +65,7 @@ export const Header = styled(HeaderContainer)`
 
     &:hover {
       color: var(--color-platinum);
-      transition: 0.7s;
+      transition: 0.3s;
       transform: scale(120%);
     }
   }

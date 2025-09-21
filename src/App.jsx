@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import styled from "styled-components";
 import { Header } from "./components";
 import { ArrowBack } from "./components";
+import { RegisterForm } from "./pages";
 
 const AppColumn = styled.div`
   display: flex;
@@ -13,6 +14,8 @@ const AppColumn = styled.div`
 `;
 
 const Content = styled.div`
+  display: flex;
+  justify-content: center;
   margin: 0 auto;
   width: 100%;
 `;
@@ -21,12 +24,13 @@ function App() {
   return (
     <AppColumn>
       <Header />
+
       <ArrowBack />
       <Content>
         <Routes>
           <Route path="/" element={<div>Главная</div>} />
           <Route path="/login" element={<div>Авторизация</div>} />
-          <Route path="/register" element={<div>Регистрация</div>} />
+          <Route path="/register" element={<RegisterForm />} />
           <Route path="/cart" element={<div>Корзина</div>} />
           <Route path="/users" element={<div>Пользователи</div>} />
           <Route path="/product" element={<div>Страница товара</div>} />
