@@ -1,5 +1,5 @@
 import { addProduct } from './session'
-import { ROLEID } from '..constants/'
+import { ROLEID } from '../constants'
 
 export const createSession = (roleId) => {
     const session = {

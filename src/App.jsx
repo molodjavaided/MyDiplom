@@ -2,22 +2,33 @@ import { Route, Routes } from "react-router-dom";
 import styled from "styled-components";
 import { Header } from "./components";
 import { ArrowBack } from "./components";
-import { RegisterForm } from "./pages";
+import { Authorization, Register } from "./pages";
 
 const AppColumn = styled.div`
   display: flex;
   flex-direction: column;
   max-width: var(--width-desktop);
-  min-height: 200vh;
+  min-height: 100vh;
   margin: 0 auto;
   padding-top: 150px;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+    padding-top: 120px;
+  }
+
+  @media (max-width: 480px) {
+    padding-top: 100px;
+  }
 `;
 
 const Content = styled.div`
   display: flex;
   justify-content: center;
   margin: 0 auto;
-  width: 100%;
+  width: min(100%, var(--width-desktop));
+  padding: 0 clamp(var(--spacing-xs), 3vw, var(--spacing-lg));
+  box-sizing: border-box;
 `;
 
 function App() {
@@ -29,8 +40,8 @@ function App() {
       <Content>
         <Routes>
           <Route path="/" element={<div>Главная</div>} />
-          <Route path="/login" element={<div>Авторизация</div>} />
-          <Route path="/register" element={<RegisterForm />} />
+          <Route path="/login" element={<Authorization />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/cart" element={<div>Корзина</div>} />
           <Route path="/users" element={<div>Пользователи</div>} />
           <Route path="/product" element={<div>Страница товара</div>} />

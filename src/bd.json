@@ -3,25 +3,51 @@
     {
       "id": 1,
       "login": "Dasha",
-      "passwordHash": "password",
-      "email": "test@mail.com",
-      "phone": "+79511116036",
-      "registeredAt": "2025-09-13T12:00:00Z",
-      "lastLoginAt": "2025-09-15T10:30:00Z",
-      "roleId": 0,
-      "isActive": true
+      "password": "Password123",
+      "registered_at": "2025-09-13T12:00:00Z",
+      "role_id": 0
+    },
+    {
+      "id": "24da",
+      "login": "test",
+      "password": "qweR1234",
+      "registeredAt": "2034-08-08 03:11",
+      "role_id": 2
+    },
+    {
+      "id": "7983",
+      "login": "test1",
+      "password": "qweR1234",
+      "registeredAt": "2049-03-12 11:04",
+      "role_id": 2
+    },
+    {
+      "id": "b4ca",
+      "login": "test3",
+      "password": "Qwer1234",
+      "registeredAt": "2041-09-06 03:49",
+      "role_id": 2
+    },
+    {
+      "id": "e01c",
+      "login": "test5",
+      "password": "qweR1234",
+      "registeredAt": "2050-04-20 20:00",
+      "role_id": 2
     }
   ],
   "roles": [
     {
       "id": 0,
-      "name": "admin",
-      "permissions": ["read", "write", "delete", "manage_users"]
+      "name": "Администратор"
     },
     {
       "id": 1,
-      "name": "customer",
-      "permissions": ["read", "purchase"]
+      "name": "Покупатель"
+    },
+    {
+      "id": 2,
+      "name": "Гость"
     }
   ],
   "products": [

@@ -43,18 +43,19 @@ export const Header = styled(HeaderContainer)`
   background-color: var(--color-black);
 
   section {
-    width: var(--width-desktop);
+    width: min(var(--width-desktop), 100% - 2rem);
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin: 0 auto;
+    padding: 0 var(--spacing-sm);
   }
 
   nav ul {
     display: flex;
     justify-content: space-between;
     list-style: none;
-    gap: 10rem;
+    gap: clamp(2rem, 8vw, 10rem); /* Адаптивный gap */
   }
 
   nav a {
@@ -67,6 +68,27 @@ export const Header = styled(HeaderContainer)`
       color: var(--color-platinum);
       transition: 0.3s;
       transform: scale(120%);
+    }
+  }
+
+  @media (max-width: 768px) {
+    height: 120px;
+
+    section {
+      width: 100%;
+      padding: 0 var(--spacing-xs);
+    }
+
+    nav ul {
+      gap: var(--spacing-lg);
+    }
+  }
+
+  @media (max-width: 480px) {
+    height: 100px;
+
+    nav ul {
+      gap: var(--spacing-md);
     }
   }
 `;

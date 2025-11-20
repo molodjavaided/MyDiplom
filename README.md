@@ -2,130 +2,120 @@
 
 - база данных на json-server
 - BFF
-- store редакс стор
+- store redux-store
 
 Сущности приложения:
 
 - Пользователь: БД ( список пользователей ), BFF ( сессия текущего пользователя ), store ( для отображения в браузере )
 - Роль пользователя: БД ( список ролей ), BFF ( сессия пользователя с ролью ), store ( использование на клиенте )
-- Товар: БД ( список товаров ), store ( отображение в браузере )
+- Товары: БД ( список товаров ), store ( отображение в браузере )
 - Категория товара: БД ( список категорий товаров ), store ( отображение в браузере )
-- Заказ: БД ( Список заказов ), store ( отображение в браузере )
-- Элемент заказа: БД ( Список элементов заказов ), store ( отображение в браузере )
-- Отзыв: БД ( список отзывов ), store ( отображение в браузере )
+- Корзина: БД ( Список заказов ), store ( отображение в браузере текущей корзина покупателя )
 
 Таблицы БД:
 
-- Пользователи - users: {
+- Пользователи - users: [
+  {
   "id": "number",
-  "login": "string",
+  "email": "string",
   "password": "string",
   "registeredAt": "string (ISO date)",
   "roleId": "number"
   }
+  ],
 
-- Роли - roles: {
-  "id": "number",
-  "name": "string (e.g., 'admin', 'customer')"
-  }
-
-- Товар - products: {
-  "id": "number",
+- Товар - products: [
+  {
+  "id": "string",
   "title": "string",
   "description": "string",
   "price": "number",
   "imageUrl": "string",
-  "categoryId": "number",
-  "material": "string (e.g., 'gold', 'silver')",
-  "weight": "number",
+  "categoryId": "string",
   "inStock": "boolean",
-  "createdAt": "string (ISO date)"
+  "createdAt": "timestamp"
   }
+  ]
 
-- Категории товара - categories: {
-  "id": "number",
-  "name": "string (e.g., 'rings', 'earrings')"
+- Категории товара - categories: [
+  {
+  "id": "string",
+  "name": "string"
   }
+  ]
 
-- Заказ - orders: {
-  "id": "number",
-  "userId": "number",
-  "status": "string (e.g., 'pending', 'completed')",
-  "totalAmount": "number",
-  "createdAt": "string (ISO date)"
-  }
-
-- Элементы заказа - orderItems: {
-  "id": "number",
-  "orderId": "number",
-  "productId": "number",
+- Заказ - orders: [
+  {
+  "id": "string",
+  "userId": "string",
+  "items": [
+  {
+  "productId": "string",
   "quantity": "number",
   "price": "number"
   }
-
-- Отзывы - reviews: {
-  "id": "number",
-  "userId": "number",
-  "productId": "number",
-  "rating": "number (1-5)",
-  "content": "string",
-  "createdAt": "string (ISO date)"
+  ],
+  "totalPrice": "number",
+  "status": "string",
+  <!-- 'pending', 'completed', cancelled -->
+  "createdAt": "timestamp"
   }
+  ]
 
 Схема состояния на BFF:
 
-- Сессия текущего пользователя: {
-  "login": "string",
-  "role": "string",
-  "password": "string"
+- session: {
+
+  UserId: string,
+  email: string,
+  role: string,
+  cart: {
+  items: CartItem[],
+  totalPrice: number
+  }
   }
 
 Схема для redux store ( на клиенте ):
+{
+user: {
+id: string | null,
+email: string | null,
+role: 'ADMIN' | 'USER" | null,
+isLoading: boolean,
+error: string
+},
 
-- user: {
-  "id": "number",
-  "login": "string",
-  "role": "string"
-  }
+products: {
+items: Product[],
+categories: Category[],
+selectedCategory: string | null,
+searchQuery: string,
+sortBy: 'price_asc' | 'price_desc' | 'name',
+isLoading: boolean,
+error: string | null
+},
 
-- products: массив product: {
-  "id": "number",
-  "title": "string",
-  "price": "number",
-  "imageUrl": "string",
-  "category": "string",
-  "material": "string",
-  "inStock": "boolean",
-  "rating": "number (average from reviews)"
-  }
+productData: {
+data: Product
+isLoading: boolean,
+error: string | null
+},
 
-- product: {
-  "id": "number",
-  "title": "string",
-  "description": "string",
-  "price": "number",
-  "imageUrl": "string",
-  "category": "string",
-  "material": "string",
-  "weight": "number",
-  "inStock": "boolean",
-  "reviews": "array<{ id: number, user: string, rating: number, content: string, createdAt: string }>"
-  }
-
--categories: {
-"id": "number",
-"name": "string"
+cart: {
+items: [
+{
+productId: string,
+quantity: number,
 }
+],
+totalPrice: number,
+isLoading: boolean
+},
 
--cart: {
-"items": "array<{ productId: number, quantity: number, price: number }>",
-"totalAmount": "number"
+admin: {
+products: Product[],
+users: User[],
+orders: Order[],
+editingProduct: Product | null
 }
-
--orders: {
-"id": "number",
-"status": "string",
-"totalAmount": "number",
-"createdAt": "string",
-"items": "array<{ productId: number, title: string, quantity: number, price: number }>"
 }

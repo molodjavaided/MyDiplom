@@ -1,7 +1,7 @@
 import { getUsers } from "./get-users";
 
-export const user = (loginToFind) => {
-    const users = getUsers();
+export const getUser = async (loginToFind) => {
+    const users = await getUsers();
 
     return users.find(({ login }) => login === loginToFind);
 };

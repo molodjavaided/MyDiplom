@@ -43,4 +43,29 @@ export const ArrowBack = styled(ArrowBackContainer)`
   &:hover svg {
     color: var(--color-black);
   }
+
+  /* Мобильные стили */
+  @media (max-width: 768px) {
+    width: 80px;
+    height: 80px;
+    top: 120px;
+    left: 10px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.7);
+
+    & > svg {
+      font-size: 1.2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    width: 60px;
+    height: 60px;
+    top: 100px;
+    left: 5px;
+
+    & > svg {
+      font-size: 1rem;
+    }
+  }
 `;

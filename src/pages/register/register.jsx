@@ -1,109 +1,153 @@
-import { useState } from "react";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
 import styled from "styled-components";
-import { Logo } from "../../components/header/components";
+import * as yup from "yup";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate, Link } from "react-router-dom";
+import { Button, Input, Logo } from "../../components";
+import { clearError, registerUser } from "../../store";
 
-const initialState = {
-  login: "",
-  password: "",
-};
+const registerFormSchema = yup.object().shape({
+  login: yup
+    .string()
+    .required("Заполните логин")
+    .matches(/^\S*$/, "Неверный логин. Недопускаются пробелы")
+    .matches(
+      /^[a-zA-Z0-9]+$/,
+      "Неверный логин. Допускаются только буквы и цифры"
+    )
+    .min(3, "Неверный логин. Минимум 3 символа")
+    .max(15, "Неверный логин. Максимум 15 символов"),
+  password: yup
+    .string()
+    .required("Заполните пароль")
+    .matches(
+      /[a-z]/,
+      "Неверный пароль. Должна быть хотя бы одна строчная буква"
+    )
+    .matches(
+      /[A-Z]/,
+      "Неверный пароль. Должна быть хотя бы одна заглавная буква"
+    )
+    .matches(/\d/, "Неверный пароль. Должна быть хотя бы одна цифра")
+    .min(8, "Неверный пароль. Минимум 8 символов")
+    .max(30, "Неверный пароль. Максимум 30 символов"),
 
-const useStore = () => {
-  const [state, setState] = useState(initialState);
+  passwordConfirmation: yup
+    .string()
+    .required("Подтвердите пароль")
+    .oneOf([yup.ref("password")], "Пароли должны совпадать"),
+});
 
-  return {
-    getState: () => state,
-    updateState: (fieldName, newValue) => {
-      setState({ ...state, [fieldName]: newValue });
+const RegisterContainer = ({ className }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { error } = useSelector((state) => state.authorization);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      login: "",
+      password: "",
+      passwordConfirmation: "",
     },
-    resetState: () => {
-      setState(initialState);
-    },
-  };
-};
+    resolver: yupResolver(registerFormSchema),
+  });
 
-const sendData = (formData) => {
-  console.log(formData);
-};
-
-const RegisterFormContainer = ({ className }) => {
-  const { getState, updateState, resetState } = useStore();
-
-  const onSubmit = (event) => {
-    event.preventDefault();
-    sendData(getState());
+  const onSubmit = ({ login, password }) => {
+    dispatch(registerUser({ login, password }));
+    navigate("/");
   };
 
-  const { login, password } = getState();
+  const formError =
+    errors?.login?.message ||
+    errors?.password?.message ||
+    errors?.passwordConfirmation?.message;
 
-  const onChange = ({ target }) => updateState(target.name, target.value);
+  const errorMessage = formError || error;
 
   return (
-    <form onSubmit={onSubmit} className={className}>
+    <form onSubmit={handleSubmit(onSubmit)} className={className}>
       <Logo />
-      <input
+      <Input
         type="text"
-        name="login"
-        value={login}
-        placeholder="Придумайте логин"
-        onChange={onChange}
+        placeholder="Логин..."
+        {...register("login", {
+          onChange: () => dispatch(clearError()),
+        })}
       />
-      <input
+      <Input
         type="password"
-        name="password"
-        value={password}
-        placeholder="Придумайте пароль"
-        onChange={onChange}
+        placeholder="Пароль..."
+        {...register("password", {
+          onChange: () => dispatch(clearError()),
+        })}
       />
-      <button type="button" onClick={resetState}>
-        Сброс
-      </button>
-      <button type="submit">Регистрация</button>
+      <Input
+        type="password"
+        placeholder="Повторите пароль..."
+        {...register("passwordConfirmation", {
+          onChange: () => dispatch(clearError()),
+        })}
+      />
+      <Button type="submit" disabled={!!formError}>
+        Регистрация
+      </Button>
+      {errorMessage && <div className="errorMessage">{errorMessage}</div>}
+      <Link to="/login">Войти</Link>
     </form>
   );
 };
 
-export const RegisterForm = styled(RegisterFormContainer)`
+export const Register = styled(RegisterContainer)`
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  width: 300px;
+  gap: 15px;
+  width: 100%;
+  max-width: 400px;
   margin-top: 50px;
-  padding: 20px;
+  padding: 30px;
   border-radius: 10px;
   transition: all 0.3s;
+  box-sizing: border-box;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 
-  &:hover {
-    box-shadow: 10px 10px 10px 10px var(--color-silver);
+  .errorMessage {
+    color: red;
+    font-size: 0.9rem;
+    letter-spacing: 0.05rem;
+    text-align: center;
+    margin-top: 10px;
   }
 
-  & input {
-    padding: 10px 15px;
-    border-radius: 10px;
-    border: none;
-    width: 100%;
-    background-color: var(--color-silver);
+  /* Адаптивность логотипа в форме */
+  ${Logo} {
+    width: 120px !important;
+    height: 120px !important;
+    margin-bottom: 20px;
 
-    &::placeholder {
-      color: var(--color-black);
-      font-family: var(--font-primary);
-      letter-spacing: 0.1rem;
+    @media (max-width: 480px) {
+      width: 100px !important;
+      height: 100px !important;
     }
   }
 
-  & button {
-    font-family: var(--font-primary);
-    font-size: 1.3rem;
-    letter-spacing: 0.3rem;
-    padding: 10px 15px;
-    border-radius: 10px;
-    border: none;
-    width: 100%;
+  /* Мобильные стили */
+  @media (max-width: 768px) {
+    margin-top: 30px;
+    padding: 20px;
+    max-width: 350px;
+  }
 
-    &:hover {
-      background-color: var(--color-black);
-      color: var(--color-silver);
-    }
+  @media (max-width: 480px) {
+    margin-top: 20px;
+    padding: 15px;
+    max-width: 300px;
+    gap: 12px;
   }
 `;
