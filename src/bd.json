@@ -1,114 +1,79 @@
 {
   "users": [
     {
-      "id": 1,
-      "login": "Dasha",
-      "password": "Password123",
-      "registered_at": "2025-09-13T12:00:00Z",
-      "role_id": 0
+      "id": "12345",
+      "email": "test@test.com",
+      "password": "qwe123",
+      "registerAt": "2024-01-15T10:00:00.000Z",
+      "role": "ADMIN"
     },
     {
-      "id": "24da",
-      "login": "test",
-      "password": "qweR1234",
-      "registeredAt": "2034-08-08 03:11",
-      "role_id": 2
-    },
-    {
-      "id": "7983",
-      "login": "test1",
-      "password": "qweR1234",
-      "registeredAt": "2049-03-12 11:04",
-      "role_id": 2
-    },
-    {
-      "id": "b4ca",
-      "login": "test3",
-      "password": "Qwer1234",
-      "registeredAt": "2041-09-06 03:49",
-      "role_id": 2
-    },
-    {
-      "id": "e01c",
-      "login": "test5",
-      "password": "qweR1234",
-      "registeredAt": "2050-04-20 20:00",
-      "role_id": 2
-    }
-  ],
-  "roles": [
-    {
-      "id": 0,
-      "name": "Администратор"
-    },
-    {
-      "id": 1,
-      "name": "Покупатель"
-    },
-    {
-      "id": 2,
-      "name": "Гость"
+      "id": "12346",
+      "email": "test2@test.com",
+      "password": "qwe123",
+      "registerAt": "2024-01-20T14:30:00.000Z",
+      "role": "USER"
     }
   ],
   "products": [
     {
-      "id": 1,
-      "title": "Кольцо из серебра с камнем",
-      "description": "Кольцо из серебра с камнем 0.5 карат",
-      "price": 3500,
-      "originalPrice": 4200,
-      "discount": 17,
-      "imageUrl": [
-        "../src/img/products/ring.jpg",
-        "../src/img/products/scat.jpg"
-      ],
-      "categoryId": 1,
-      "material": "silver",
-      "purity": "925",
-      "weight": 4.2,
-      "size": 16.5,
+      "id": "1",
+      "title": "Серебряное кольцо с фианитом",
+      "description": "Элегантное серебряное кольцо с искусственным фианитом",
+      "price": 5000,
+      "imageUrl": "https://avatars.mds.yandex.net/i?id=b4740247c16bcc136514fd29e4c1a7215511a69e-9147982-images-thumbs&n=13",
+      "categoryId": "1",
       "inStock": true,
-      "createdAt": "2025-09-10T08:00:00Z",
-      "updatedAt": "2025-09-12T14:30:00Z"
+      "createdAt": "2024-01-10T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Золотой кулон",
+      "description": "Стильный золотой кулон с цепочкой",
+      "price": 12000,
+      "imageUrl": "https://avatars.mds.yandex.net/i?id=506c9962a2abe6d44d7d2b4c90501fdf4f0a4f15-4914317-images-thumbs&n=13",
+      "categoryId": "2",
+      "inStock": true,
+      "createdAt": "2024-01-12T11:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Жемчужные серьги",
+      "description": "Классические серьги с жемчугом",
+      "price": 8500,
+      "imageUrl": "https://avatars.mds.yandex.net/i?id=7a388a2e74171854ae2f3c8f890c03ed21c1378b-5291270-images-thumbs&n=13",
+      "categoryId": "3",
+      "inStock": false,
+      "createdAt": "2024-01-08T16:45:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Мужское кольцо из белого золота",
+      "description": "Солидное мужское кольцо из белого золота",
+      "price": 15000,
+      "imageUrl": "https://avatars.mds.yandex.net/i?id=e1bd6043186aac7425fe885dfb59629d00ed0cc8-12421548-images-thumbs&n=13",
+      "categoryId": "1",
+      "inStock": true,
+      "createdAt": "2024-01-05T14:20:00.000Z"
     }
   ],
   "categories": [
     {
-      "id": 1,
-      "name": "Кольца",
-      "image": "../src/img/products/ring.jpg"
+      "id": "1",
+      "name": "Кольца"
     },
     {
-      "id": 2,
-      "name": "Кулоны",
-      "image": "../src/img/products/scat.jpg"
+      "id": "2",
+      "name": "Кулоны"
+    },
+    {
+      "id": "3",
+      "name": "Серьги"
+    },
+    {
+      "id": "4",
+      "name": "Браслеты"
     }
   ],
-  "orders": [
-    {
-      "id": 1,
-      "userId": 1,
-      "status": "pending",
-      "totalAmount": 3500,
-      "items": [
-        {
-          "productId": 1,
-          "quantity": 1,
-          "price": 3500,
-          "title": "Кольцо из серебра с камнем"
-        }
-      ]
-    }
-  ],
-  "reviews": [
-    {
-      "id": 1,
-      "userId": 1,
-      "productId": 1,
-      "rating": 5,
-      "content": "Отличное качество!",
-      "isApproved": true,
-      "createdAt": "2023-07-05T09:15:00Z"
-    }
-  ]
+  "orders": []
 }

@@ -3,6 +3,9 @@ import styled from "styled-components";
 import { Header } from "./components";
 import { ArrowBack } from "./components";
 import { Authorization, Register } from "./pages";
+import { Main } from "./pages/main/main";
+import { ProductPage } from "./pages/product-page/product-page";
+import { CartPage } from "./pages/cart/cart-page";
 
 const AppColumn = styled.div`
   display: flex;
@@ -39,12 +42,12 @@ function App() {
       <ArrowBack />
       <Content>
         <Routes>
-          <Route path="/" element={<div>Главная</div>} />
+          <Route path="/" element={<Main />} />
           <Route path="/login" element={<Authorization />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/cart" element={<div>Корзина</div>} />
+          <Route path="/cart" element={<CartPage />} />
           <Route path="/users" element={<div>Пользователи</div>} />
-          <Route path="/product" element={<div>Страница товара</div>} />
+          <Route path="/product/:productId" element={<ProductPage />} />
           <Route path="/admin" element={<div>Админ панель</div>} />
           <Route path="/contacts" element={<div>Контакты</div>} />
           <Route path="*" element={<div>Ошибка</div>} />

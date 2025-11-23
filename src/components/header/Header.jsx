@@ -16,7 +16,7 @@ const HeaderContainer = ({ className }) => {
               <Link to="/">Главная</Link>
             </li>
             <li>
-              <Link to="/product">Товары</Link>
+              <Link to="/products">Товары</Link>
             </li>
             <li>
               <Link to="/contacts">Контакты</Link>

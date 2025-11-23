@@ -16,7 +16,7 @@
 
 - Пользователи - users: [
   {
-  "id": "number",
+  "id": "string",
   "email": "string",
   "password": "string",
   "registeredAt": "string (ISO date)",
