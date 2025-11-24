@@ -1,13 +1,14 @@
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { addToCart } from "../../store/slices/cart-slice";
+import { cartActions } from "../../store/actions";
 
 const ProductContainer = ({ className, product }) => {
   const dispatch = useDispatch();
+  const { addToCart } = cartActions;
 
   const handleAddToCart = () => {
-    dispatch(addToCart({ product, quantity: 1 }));
+    dispatch(addToCart(product, 1));
   };
 
   return (

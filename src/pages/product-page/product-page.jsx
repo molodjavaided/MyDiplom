@@ -2,12 +2,16 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import { request } from "../../utils/request";
+import { useDispatch } from "react-redux";
+import { cartActions } from "../../store/actions";
 
 const ProductPageContainer = ({ className }) => {
   const { productId } = useParams();
   const [product, setProduct] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const getProduct = async () => {
@@ -30,6 +34,7 @@ const ProductPageContainer = ({ className }) => {
 
   const handleAddToCart = () => {
     if (product) {
+      dispatch(cartActions.addToCart(product, 1));
       console.log("Добавлен в корзину", product);
     }
   };

@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import styled from "styled-components";
 import { Header } from "./components";
 import { ArrowBack } from "./components";
-import { Authorization, Register } from "./pages";
+// import { Authorization, Register } from "./pages";
 import { Main } from "./pages/main/main";
 import { ProductPage } from "./pages/product-page/product-page";
 import { CartPage } from "./pages/cart/cart-page";
@@ -43,8 +43,8 @@ function App() {
       <Content>
         <Routes>
           <Route path="/" element={<Main />} />
-          <Route path="/login" element={<Authorization />} />
-          <Route path="/register" element={<Register />} />
+          {/* <Route path="/login" element={<Authorization />} /> */}
+          {/* <Route path="/register" element={<Register />} /> */}
           <Route path="/cart" element={<CartPage />} />
           <Route path="/users" element={<div>Пользователи</div>} />
           <Route path="/product/:productId" element={<ProductPage />} />

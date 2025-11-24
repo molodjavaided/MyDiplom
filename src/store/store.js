@@ -1,6 +1,7 @@
-import { configureStore } from "@reduxjs/toolkit";
-import cartReducer from './slices/cart-slice'
-import productsReducer from './slices/products-slice'
+
+import { createStore, applyMiddleware, compose } from 'redux'
+import { thunk } from 'redux-thunk';
+import { rootReducer } from './reducers/root-reducer'
 // import { authReducer } from "./slices";
 
 // export const store = configureStore({
@@ -9,9 +10,9 @@ import productsReducer from './slices/products-slice'
 //   },
 // });
 
-export const store = configureStore({
-  reducer: {
-    cart: cartReducer,
-    products: productsReducer,
-  }
-})
+export const store = createStore(
+  rootReducer,
+  compose(
+    applyMiddleware(thunk)
+  )
+)

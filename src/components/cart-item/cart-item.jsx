@@ -1,31 +1,16 @@
-import { useDispatch } from "react-redux";
 import styled from "styled-components";
-import { removeFromCart, updateQuantity } from "../../store/slices/cart-slice";
 
-const CartItemContainer = ({ className, item }) => {
-  const dispatch = useDispatch();
-
+const CartItemContainer = ({ className, item, onRemove, onUpdateQuantity }) => {
   const handleRemoveItem = () => {
-    dispatch(removeFromCart(item.productId));
-  };
-
-  const changingQuantity = (newQuantity) => {
-    if (newQuantity >= 1) {
-      dispatch(
-        updateQuantity({
-          productId: item.productId,
-          quantity: newQuantity,
-        })
-      );
-    }
+    onRemove(item.productId);
   };
 
   const handleMinusItem = () => {
-    changingQuantity(item.quantity - 1);
+    onUpdateQuantity(item.productId, item.quantity - 1);
   };
 
   const handlePlusItem = () => {
-    changingQuantity(item.quantity + 1);
+    onUpdateQuantity(item.productId, item.quantity + 1);
   };
 
   return (

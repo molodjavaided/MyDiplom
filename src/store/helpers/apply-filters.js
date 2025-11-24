@@ -13,5 +13,5 @@ export const applyFilters = (state) => {
 
     filtered = sortsProducts(filtered, state.sortBy)
 
-    state.filteredItems = filtered;
+    return filtered;
 }

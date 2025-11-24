@@ -1,13 +1,25 @@
 import { useDispatch, useSelector } from "react-redux";
 import styled from "styled-components";
-import { clearCart } from "../../store/slices/cart-slice";
 import { CartItem } from "../../components/cart-item/cart-item";
+import { cartActions } from "../../store/actions";
 
 const CartPageContainer = ({ className }) => {
   const dispatch = useDispatch();
   const { items, totalPrice, totalQuantity } = useSelector(
     (state) => state.cart
   );
+
+  const handleUpdateQuantity = (productId, quantity) => {
+    dispatch(cartActions.updateQuantity(productId, quantity));
+  };
+
+  const handleRemoveItem = (productId) => {
+    dispatch(cartActions.removeFromCart(productId));
+  };
+
+  const handleClearCart = () => {
+    dispatch(cartActions.clearCart());
+  };
 
   if (items.length === 0) {
     return (
@@ -17,17 +29,18 @@ const CartPageContainer = ({ className }) => {
     );
   }
 
-  const handleClearCart = () => {
-    dispatch(clearCart());
-  };
-
   return (
     <div className={className}>
       <h2>Ваши товары</h2>
 
       <div className="cart-items">
         {items.map((item) => (
-          <CartItem key={item.productId} item={item} />
+          <CartItem
+            key={item.productId}
+            item={item}
+            onRemove={handleRemoveItem}
+            onUpdateQuantity={handleUpdateQuantity}
+          />
         ))}
       </div>
 

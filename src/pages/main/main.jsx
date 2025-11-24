@@ -7,8 +7,9 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   fetchCategories,
   fetchProducts,
-  setSearchQuery,
-} from "../../store/slices/products-slice";
+  productsActions,
+  cartActions,
+} from "../../store/actions";
 
 const MainContainer = ({ className }) => {
   const {
@@ -27,10 +28,11 @@ const MainContainer = ({ className }) => {
   }, [dispatch]);
 
   const handleSearch = (query) => {
-    dispatch(setSearchQuery(query));
+    dispatch(productsActions.setSearchQuery(query));
   };
 
   const handleAddToCard = (product) => {
+    dispatch(cartActions.addToCart(product));
     console.log(`Товар ${product.title} в корзине`);
   };
 
