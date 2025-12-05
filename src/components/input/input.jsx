@@ -12,6 +12,7 @@ export const Input = styled(InputContainer)`
   background-color: var(--color-silver);
   font-size: 1rem;
   box-sizing: border-box;
+  outline: none;
 
   &::placeholder {
     color: var(--color-gray);

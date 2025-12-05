@@ -8,12 +8,6 @@ export const sortsProducts = (products, sortBy) => {
         case 'price_desc':
             return sorted.sort((a,b) => b.price - a.price);
 
-        case 'name_asc':
-            return sorted.sort((a,b) => a.title.localeCompare(b.title));
-
-        case 'name_desc':
-            return sorted.sort((a,b) => b.title.localeCompare(a.title));
-
         case "default":
             default:
                 return sorted;

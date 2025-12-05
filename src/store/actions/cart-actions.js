@@ -16,6 +16,16 @@ export const cartActions = {
         payload: { productId,quantity }
     }),
 
+    setCart: (cartData) => ({
+        type: ACTION_TYPE.SET_CART,
+        payload: cartData
+    }),
+
+    setCartUser: (userId, cartId) => ({
+        type: ACTION_TYPE.SET_CART_USER,
+        payload: { userId, cartId }
+    }),
+
     clearCart: () => ({
         type: ACTION_TYPE.CLEAR_CART
     })

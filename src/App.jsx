@@ -2,10 +2,17 @@ import { Route, Routes } from "react-router-dom";
 import styled from "styled-components";
 import { Header } from "./components";
 import { ArrowBack } from "./components";
-// import { Authorization, Register } from "./pages";
 import { Main } from "./pages/main/main";
 import { ProductPage } from "./pages/product-page/product-page";
 import { CartPage } from "./pages/cart/cart-page";
+import { AdminPanel } from "./pages/admin-panel-pages/admin-panel-pages";
+import { Authorization } from "./pages/authorization/authorization";
+import { Register } from "./pages/register/register";
+import { ProtectedRoute } from "./components/protected-route/protected-route";
+import { ROLEID } from "./constants/role-id";
+import { useDispatch } from "react-redux";
+import { useEffect } from "react";
+import { checkAuth } from "./store/actions/auth-async";
 
 const AppColumn = styled.div`
   display: flex;
@@ -35,6 +42,12 @@ const Content = styled.div`
 `;
 
 function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(checkAuth());
+  }, [dispatch]);
+
   return (
     <AppColumn>
       <Header />
@@ -43,13 +56,18 @@ function App() {
       <Content>
         <Routes>
           <Route path="/" element={<Main />} />
-          {/* <Route path="/login" element={<Authorization />} /> */}
-          {/* <Route path="/register" element={<Register />} /> */}
+          <Route path="/login" element={<Authorization />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="/users" element={<div>Пользователи</div>} />
           <Route path="/product/:productId" element={<ProductPage />} />
-          <Route path="/admin" element={<div>Админ панель</div>} />
-          <Route path="/contacts" element={<div>Контакты</div>} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute access={[ROLEID.ADMIN]}>
+                <AdminPanel />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<div>Ошибка</div>} />
         </Routes>
       </Content>

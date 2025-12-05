@@ -4,10 +4,13 @@ import { calculateTotals } from "../helpers/calculate-totals";
 const initialState = {
     items: [],
     totalPrice: 0,
-    totalQuantity: 0
+    totalQuantity: 0,
+    cartId: null,
+    userId: null
 }
 
 export const cartReducer = (state = initialState, action) => {
+
     switch (action.type) {
         case ACTION_TYPE.ADD_TO_CART:
            { const { product, quantity = 1 } = action.payload;
@@ -35,14 +38,15 @@ export const cartReducer = (state = initialState, action) => {
                         product: product,
                         quantity: quantity,
                         price: product.price,
-                        totalPrice: product.price * quantity
+                        totalPrice: product.price * quantity,
+                        addedAt: new Date().toISOString()
                     }
                 ]
             }
 
             const { totalQuantity, totalPrice } = calculateTotals(newItems);
 
-            return {
+            return  {
                 ...state,
                 items: newItems,
                 totalQuantity,
@@ -94,6 +98,18 @@ export const cartReducer = (state = initialState, action) => {
                 items: [],
                 totalPrice: 0,
                 totalQuantity: 0
+            }
+
+        case ACTION_TYPE.SET_CART:
+            return {
+                ...action.payload
+            }
+
+        case ACTION_TYPE.SET_CART_USER:
+            return {
+                ...state,
+                userId: action.payload.userId,
+                cartId: action.payload.cartId
             }
 
         default:

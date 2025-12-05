@@ -1,7 +1,9 @@
 import { icons } from "../../../icons/icons";
 import styled from "styled-components";
 import { Icon } from "../../../../components";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { logoutUser } from "../../../../store/actions/auth-async";
 
 const RightAligned = styled.div`
   display: flex;
@@ -10,14 +12,35 @@ const RightAligned = styled.div`
 `;
 
 const ControlPanelContainer = ({ className }) => {
+  const { user } = useSelector((state) => state.auth);
   const cart = useSelector((state) => state.cart);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const onLogout = () => {
+    console.log("logout");
+
+    dispatch(logoutUser());
+    navigate("/");
+  };
 
   return (
     <div className={className}>
       <RightAligned>
-        <Icon to="/cart" icon={icons.bag} count={cart.totalQuantity} />
+        {user ? (
+          <Icon to="/cart" icon={icons.bag} count={cart.totalQuantity} />
+        ) : null}
 
-        <Icon to={"/login"} icon={icons.user} />
+        {user ? (
+          <div className="user__info">
+            <div className="user__login">{user.login}</div>
+            <button onClick={onLogout}>
+              <Icon to={"/logout"} icon={icons.logOut} />
+            </button>
+          </div>
+        ) : (
+          <Icon to={"/login"} icon={icons.user} />
+        )}
       </RightAligned>
     </div>
   );

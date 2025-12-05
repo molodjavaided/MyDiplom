@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { ControlPanel, Logo } from "./components";
 import { Link } from "react-router-dom";
+import { ROLEID } from "../../constants/role-id";
 
 const HeaderContainer = ({ className }) => {
   return (
@@ -16,10 +17,7 @@ const HeaderContainer = ({ className }) => {
               <Link to="/">Главная</Link>
             </li>
             <li>
-              <Link to="/products">Товары</Link>
-            </li>
-            <li>
-              <Link to="/contacts">Контакты</Link>
+              <Link to="/admin">Админ Панель</Link>
             </li>
             <li>
               <Link to="/admin">О нас</Link>

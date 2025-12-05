@@ -9,10 +9,11 @@ const initialState = {
     selectedCategory: null,
     sortBy: 'default',
     isLoading: false,
-    error: null
+    error: null,
+    editProduct: null
 }
 
-export const productsReducer = (state =initialState, action) => {
+export const productsReducer = (state = initialState, action) => {
     switch (action.type) {
         case ACTION_TYPE.FETCH_PRODUCTS_START: return {
             ...state,
@@ -81,6 +82,43 @@ export const productsReducer = (state =initialState, action) => {
             sortBy: 'default',
             filteredItems: state.items
         }
+
+        case ACTION_TYPE.ADD_PRODUCT:
+
+            { const newItems = [...state.items, action.payload]
+
+            return {
+                ...state,
+                items: newItems,
+                filteredItems: applyFilters({ ...state, items: newItems})
+            } }
+
+        case ACTION_TYPE.UPDATE_PRODUCT:
+
+        { const updatedItems = state.items.map(item =>
+                item.id === action.payload.id ? action.payload : item
+            )
+            return {
+                ...state,
+                items: updatedItems,
+                filteredItems: applyFilters({ ...state, items: updatedItems }),
+                editProduct: null
+            } }
+
+        case ACTION_TYPE.DELETE_PRODUCT:
+            { const itemsAfterDelete = state.items.filter(item => item.id !== action.payload)
+
+            return {
+                ...state,
+                items: itemsAfterDelete,
+                filteredItems: applyFilters({ ...state, items: itemsAfterDelete })
+            } }
+
+        case ACTION_TYPE.SET_EDIT_PRODUCT:
+            return {
+                ...state,
+                editProduct: action.payload
+            }
 
         default:
             return state;

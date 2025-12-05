@@ -20,7 +20,6 @@ const ProductsContainer = ({ className, products, onAddCardBtn }) => {
 };
 
 export const Products = styled(ProductsContainer)`
-    margin: 50px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;

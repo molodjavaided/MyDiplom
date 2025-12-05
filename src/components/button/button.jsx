@@ -29,9 +29,4 @@ export const Button = styled(ButtonContainer)`
     opacity: 0.6;
     cursor: not-allowed;
   }
-
-  @media (max-width: 480px) {
-    font-size: 1rem;
-    padding: 10px 12px;
-  }
 `;
