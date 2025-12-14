@@ -120,6 +120,12 @@ export const productsReducer = (state = initialState, action) => {
                 editProduct: action.payload
             }
 
+        case ACTION_TYPE.ADD_CATEGORY:
+            return {
+                ...state,
+                categories: [...state.categories, action.payload]
+            }
+
         default:
             return state;
     }

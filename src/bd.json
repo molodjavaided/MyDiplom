@@ -50,7 +50,7 @@
       "price": 8500,
       "imageUrl": "https://avatars.mds.yandex.net/i?id=7a388a2e74171854ae2f3c8f890c03ed21c1378b-5291270-images-thumbs&n=13",
       "categoryId": "3",
-      "inStock": false,
+      "inStock": true,
       "createdAt": "2024-01-08T16:45:00.000Z"
     },
     {
@@ -78,7 +78,7 @@
       "title": "кольцо всевластия",
       "description": "ну средиземье чтоб того самое",
       "price": "10000000000",
-      "imageUrl": "https://avatars.mds.yandex.net/i?id=dbc0176898ff5f53d5cb3fd46ffbae4cb03e00aa-7014180-images-thumbs&n=13",
+      "imageUrl": "https://avatars.mds.yandex.net/i?id=0105a921386b80cbd22f6680f88bbcd7a06fdb25-8195016-images-thumbs&n=13",
       "categoryId": "1",
       "inStock": true,
       "created": "2025-11-28T09:41:58.210Z"
@@ -115,12 +115,73 @@
   "orders": [],
   "carts": [
     {
-      "items": [],
-      "totalPrice": 0,
-      "totalQuantity": 0,
+      "items": [
+        {
+          "productId": "1",
+          "product": {
+            "id": "1",
+            "title": "Серебряное кольцо с фианитом",
+            "description": "Элегантное серебряное кольцо с искусственным фианитом",
+            "price": "6500",
+            "imageUrl": "https://avatars.mds.yandex.net/i?id=b4740247c16bcc136514fd29e4c1a7215511a69e-9147982-images-thumbs&n=13",
+            "categoryId": "1",
+            "inStock": true,
+            "createdAt": "2024-01-10T09:00:00.000Z"
+          },
+          "quantity": 1,
+          "price": "6500",
+          "totalPrice": 6500,
+          "addedAt": "2025-12-07T07:03:55.058Z"
+        },
+        {
+          "productId": "2",
+          "product": {
+            "id": "2",
+            "title": "Золотой кулон",
+            "description": "Стильный золотой кулон с цепочкой",
+            "price": 12000,
+            "imageUrl": "https://avatars.mds.yandex.net/i?id=506c9962a2abe6d44d7d2b4c90501fdf4f0a4f15-4914317-images-thumbs&n=13",
+            "categoryId": "2",
+            "inStock": true,
+            "createdAt": "2024-01-12T11:30:00.000Z"
+          },
+          "quantity": 1,
+          "price": 12000,
+          "totalPrice": 12000,
+          "addedAt": "2025-12-07T07:03:56.142Z"
+        }
+      ],
+      "totalPrice": 18500,
+      "totalQuantity": 2,
       "cartId": "a28b",
       "userId": "12345",
       "id": "a28b"
+    },
+    {
+      "items": [
+        {
+          "productId": "2",
+          "product": {
+            "id": "2",
+            "title": "Золотой кулон",
+            "description": "Стильный золотой кулон с цепочкой",
+            "price": 12000,
+            "imageUrl": "https://avatars.mds.yandex.net/i?id=506c9962a2abe6d44d7d2b4c90501fdf4f0a4f15-4914317-images-thumbs&n=13",
+            "categoryId": "2",
+            "inStock": true,
+            "createdAt": "2024-01-12T11:30:00.000Z"
+          },
+          "quantity": 1,
+          "price": 12000,
+          "totalPrice": 12000,
+          "addedAt": "2025-12-07T10:08:35.971Z"
+        }
+      ],
+      "totalPrice": 12000,
+      "totalQuantity": 1,
+      "cartId": "7550",
+      "userId": "5319",
+      "id": "7550"
     }
   ]
 }

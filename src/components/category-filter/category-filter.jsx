@@ -19,6 +19,7 @@ const CategoryFilterContainer = ({ className }) => {
 
       <div className="categories">
         <Button
+          key="all"
           className={!selectedCategory ? "category-btn active" : "category-btn"}
           onClick={() => handleCategoryChange(null)}
         >
@@ -26,13 +27,13 @@ const CategoryFilterContainer = ({ className }) => {
         </Button>
         {categories.map((category) => (
           <Button
-            key={category.id}
+            key={category.id || category._id}
             className={
-              selectedCategory === category.id
+              selectedCategory === (category.id || category._id)
                 ? "category-btn active"
                 : "category-btn"
             }
-            onClick={() => handleCategoryChange(category.id)}
+            onClick={() => handleCategoryChange(category.id || category._id)}
           >
             {category.name}
           </Button>

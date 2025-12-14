@@ -19,9 +19,4 @@ export const Input = styled(InputContainer)`
     font-family: var(--font-primary);
     letter-spacing: 0.1rem;
   }
-
-  @media (max-width: 480px) {
-    padding: 10px 12px;
-    font-size: 0.9rem;
-  }
 `;

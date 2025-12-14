@@ -6,20 +6,24 @@ import { ProductsAdminList } from "../../components/products-admin-list/products
 import { adminActions } from "../../store/actions/admin-actions";
 import { fetchCategories, fetchProducts } from "../../store/actions";
 import {
+  addCategoryToServer,
   addProductToServer,
   deleteProductFromServer,
   updateProductToServer,
 } from "../../store/actions/admin-async";
 import { useNavigate } from "react-router-dom";
+import { Button } from "../../components";
+import { CategoryForm } from "../../components/category-form/category-form";
 
 const AdminPanelContainer = ({ className }) => {
   const {
     items: products,
-    categories,
+    categories = [],
     editProduct,
   } = useSelector((state) => state.products);
 
-  const [showForm, setShowForm] = useState(false);
+  const [showProductForm, setShowProductForm] = useState(false);
+  const [showCategoryForm, setShowCategoryForm] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const dispatch = useDispatch();
@@ -32,12 +36,34 @@ const AdminPanelContainer = ({ className }) => {
 
   const handleAddProduct = () => {
     dispatch(adminActions.setEditProduct(null));
-    setShowForm(true);
+    setShowProductForm(true);
+  };
+
+  const handleAddCategory = () => {
+    setShowCategoryForm(true);
+  };
+
+  const handleCancelCategoryForm = () => {
+    setShowCategoryForm(false);
+  };
+
+  const handleSubmitCategory = async (categoryData) => {
+    try {
+      setIsLoading(true);
+      await dispatch(addCategoryToServer(categoryData));
+      await dispatch(fetchCategories());
+      setShowCategoryForm(false);
+    } catch (error) {
+      console.log("Ошибка при добавлении категории:", error.message);
+    } finally {
+      setIsLoading(false);
+      navigate("/admin");
+    }
   };
 
   const handleEdit = (product) => {
     dispatch(adminActions.setEditProduct(product));
-    setShowForm(true);
+    setShowProductForm(true);
   };
 
   const handleDelete = async (productId) => {
@@ -52,7 +78,7 @@ const AdminPanelContainer = ({ className }) => {
   };
 
   const handleCancel = () => {
-    setShowForm(false);
+    setShowProductForm(false);
     dispatch(adminActions.setEditProduct(null));
   };
 
@@ -68,8 +94,8 @@ const AdminPanelContainer = ({ className }) => {
               created: new Date().toISOString(),
             })
       );
-
-      setShowForm(false);
+      await dispatch(fetchProducts());
+      setShowProductForm(false);
     } catch (error) {
       console.log(error);
     } finally {
@@ -82,7 +108,7 @@ const AdminPanelContainer = ({ className }) => {
     <div className={className}>
       <h2>Админ панель</h2>
 
-      {showForm ? (
+      {showProductForm ? (
         <ProductForm
           product={editProduct}
           categories={categories}
@@ -90,19 +116,31 @@ const AdminPanelContainer = ({ className }) => {
           onCancel={handleCancel}
           isLoading={isLoading}
         />
+      ) : showCategoryForm ? (
+        <CategoryForm
+          onSubmit={handleSubmitCategory}
+          onCancel={handleCancelCategoryForm}
+          isLoading={isLoading}
+        />
       ) : (
-        <div>
-          <ProductsAdminList
-            products={products}
-            categories={categories}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
-          />
-          <button onClick={handleAddProduct}>Добавить товар</button>
-        </div>
+        <ProductsAdminList
+          products={products}
+          categories={categories}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+          onAddProduct={handleAddProduct}
+          onAddCategory={handleAddCategory}
+        />
       )}
     </div>
   );
 };
 
-export const AdminPanel = styled(AdminPanelContainer)``;
+export const AdminPanel = styled(AdminPanelContainer)`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: 40px 0;
+  width: 100%;
+`;

@@ -10,7 +10,7 @@ const ProductsContainer = ({ className, products, onAddCardBtn }) => {
     <div className={className}>
       {products.map((product) => (
         <Product
-          key={product.id}
+          key={product.id || product._id}
           product={product}
           onAddCardBtn={onAddCardBtn}
         />

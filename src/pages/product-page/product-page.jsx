@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { request } from "../../utils/request";
 import { useDispatch } from "react-redux";
 import { cartActions } from "../../store/actions";
+import { Button } from "../../components";
 
 const ProductPageContainer = ({ className }) => {
   const { productId } = useParams();
@@ -17,8 +18,8 @@ const ProductPageContainer = ({ className }) => {
     const getProduct = async () => {
       try {
         setIsLoading(true);
-        const data = await request(`/products/${productId}`);
-        setProduct(data);
+        const response = await request(`/product/${productId}`);
+        setProduct(response.product);
         setError(null);
       } catch (error) {
         console.log(error);
@@ -57,22 +58,65 @@ const ProductPageContainer = ({ className }) => {
         <div className="product-info">
           <h3 className="product-title">{product.title}</h3>
           <div className="product-description">{product.description}</div>
-          <div className="product-date">{product.createdAt}</div>
+
+          <div className="product-quantity">{product.quantity} шт</div>
         </div>
       </div>
 
       <div className="product-info__price">
-        <div className="product-price">{product.price}</div>
-        <button
+        <div className="product-price">{product.price} ₽</div>
+        <Button
           className="add-product-to-cart"
           onClick={handleAddToCart}
           disabled={!product.inStock}
         >
           {product.inStock ? "Добавить в корзину" : "Нет в наличии"}
-        </button>
+        </Button>
       </div>
     </div>
   );
 };
 
-export const ProductPage = styled(ProductPageContainer)``;
+export const ProductPage = styled(ProductPageContainer)`
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  align-items: flex-end;
+  margin: 50px;
+
+  .product {
+    display: flex;
+    gap: 30px;
+  }
+
+  .product-image {
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .product-info__price {
+    display: flex;
+    gap: 30px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+`;

@@ -2,12 +2,11 @@ import { request } from "../../utils/request"
 import { productsActions } from "./products-actions"
 
 export const fetchProducts = () => async (dispatch) => {
-    dispatch(productsActions.fetchProductsStart)
+    dispatch(productsActions.fetchProductsStart())
 
     try {
-        const products = await request('/products')
-        dispatch(productsActions.fetchProductsSucces(products))
-
+        const response = await request('/product')
+        dispatch(productsActions.fetchProductsSucces(response.products || []))
     } catch (error) {
         dispatch(productsActions.fetchProductsError(error.message))
     }
@@ -15,7 +14,8 @@ export const fetchProducts = () => async (dispatch) => {
 
 export const fetchCategories = () => async (dispatch) => {
     try {
-        const categories = await request('/categories')
+        const categories = await request('/category')
+
         dispatch(productsActions.fetchCategorySuccess(categories))
     } catch (error) {
         console.log(error);

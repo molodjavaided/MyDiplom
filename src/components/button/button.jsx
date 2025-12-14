@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-const ButtonContainer = ({ className, width, children, ...props }) => {
+const ButtonContainer = ({ className, padding, width, children, ...props }) => {
   return (
     <button className={className} {...props}>
       {children}
@@ -12,7 +12,7 @@ export const Button = styled(ButtonContainer)`
   font-family: var(--font-primary);
   font-size: 1.1rem;
   letter-spacing: 0.2rem;
-  padding: 12px 15px;
+  padding: ${({ padding = "12px 15px" }) => padding};
   border-radius: 10px;
   border: none;
   width: ${({ width = "100%" }) => width};

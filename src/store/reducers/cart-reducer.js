@@ -35,7 +35,10 @@ export const cartReducer = (state = initialState, action) => {
                     ...state.items,
                     {
                         productId: product.id,
-                        product: product,
+                        title: product.title,
+                        description: product.description,
+                        imageUrl: product.imageUrl,
+                        inStock: product.inStock,
                         quantity: quantity,
                         price: product.price,
                         totalPrice: product.price * quantity,

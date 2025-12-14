@@ -13,13 +13,11 @@ const RightAligned = styled.div`
 
 const ControlPanelContainer = ({ className }) => {
   const { user } = useSelector((state) => state.auth);
-  const cart = useSelector((state) => state.cart);
+  const { totalQuantity } = useSelector((state) => state.cart);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const onLogout = () => {
-    console.log("logout");
-
     dispatch(logoutUser());
     navigate("/");
   };
@@ -28,14 +26,14 @@ const ControlPanelContainer = ({ className }) => {
     <div className={className}>
       <RightAligned>
         {user ? (
-          <Icon to="/cart" icon={icons.bag} count={cart.totalQuantity} />
+          <Icon to="/cart" icon={icons.bag} count={totalQuantity} />
         ) : null}
 
         {user ? (
           <div className="user__info">
             <div className="user__login">{user.login}</div>
             <button onClick={onLogout}>
-              <Icon to={"/logout"} icon={icons.logOut} />
+              <Icon to={"/auth/logout"} icon={icons.logOut} />
             </button>
           </div>
         ) : (
@@ -50,6 +48,7 @@ export const ControlPanel = styled(ControlPanelContainer)`
   .user__info {
     display: flex;
     align-items: center;
+    gap: 10px;
     & button {
       background-color: inherit;
       border: none;

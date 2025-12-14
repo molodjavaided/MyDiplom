@@ -3,33 +3,54 @@ import { Link, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { cartActions } from "../../store/actions";
 import { Button } from "../button/button";
+import { addItemToCartServer } from "../../store/actions/cart-async";
 
 const ProductContainer = ({ className, product }) => {
   const { user } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (!user) {
       navigate("/login");
       return;
     }
 
-    dispatch(cartActions.addToCart(product, 1));
+    try {
+      dispatch(cartActions.addToCart(product, 1));
+
+      await dispatch(addItemToCartServer(product.id, 1));
+
+      console.log("Товар в коризне на сервере");
+    } catch (error) {
+      console.log("Ошибка добавления в коризну на сервер", error.message);
+    }
   };
 
   return (
-    <div className={className}>
+    <article className={className}>
       <Link to={`/product/${product.id}`} className="product-link">
         <div className="product-image">
-          <img src={product.imageUrl} alt={product.title} />
+          {product.imageUrl && product.imageUrl.trim() !== "" ? (
+            <img src={product.imageUrl} alt={product.title} loading="lazy" />
+          ) : (
+            <div>Нет изображения</div>
+          )}
         </div>
         <div className="product-info">
           <h3 className="product-title">{product.title}</h3>
           <div className="product-info__wrapper">
             <div className="product-description">{product.description}</div>
-
-            <div className="product-price">{product.price} Рублей</div>
+            <div className="product-details">
+              {product.inStock ? (
+                <div className="product-quantity">
+                  В наличии {product.quantity} шт
+                </div>
+              ) : (
+                <div className="product-quantity">Нет в наличии</div>
+              )}
+            </div>
+            <div className="product-price">{product.price} ₽</div>
           </div>
         </div>
       </Link>
@@ -47,7 +68,7 @@ const ProductContainer = ({ className, product }) => {
       </Button>
 
       {/* <div>{quantity}</div> */}
-    </div>
+    </article>
   );
 };
 
@@ -60,6 +81,7 @@ export const Product = styled(ProductContainer)`
   padding: 25px;
   width: 800px;
   transition: transform 0.2s;
+  height: 300px;
 
   .product-link {
     display: flex;
@@ -67,6 +89,13 @@ export const Product = styled(ProductContainer)`
     text-decoration: none;
     color: var(--color-black);
     align-items: center;
+  }
+
+  .product-description {
+    width: 100%;
+    height: 50px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .product-info {
@@ -87,14 +116,19 @@ export const Product = styled(ProductContainer)`
   }
 
   .product-image {
-    width: 150px;
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    overflow: hidden;
     display: flex;
-    border-radius: 4px;
-    object-fit: cover;
+    align-items: center;
+    justify-content: center;
   }
 
   img {
     width: 100%;
     height: 100%;
+    object-fit: contain;
   }
 `;

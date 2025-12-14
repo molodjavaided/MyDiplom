@@ -1,72 +1,118 @@
 import { request } from "../../utils/request";
 import { cartActions } from "./cart-actions";
 
-export const cartApi = {
-    getCart: (userId) => request(`/carts?userId=${userId}`),
-
-    createCart: (cartData) => request('/carts', "POST", cartData),
-
-    updateCart: (cartId, cartData) => request(`/carts/${cartId}`, "PUT", cartData),
-
-    deleteCart: (cartId) => request(`/carts/${cartId}`, "DELETE")
-};
-
-export const fetchUserCart = (userId) => async (dispatch) => {
+export const fetchUserCart = () => async (dispatch) => {
     try {
-        const carts = await cartApi.getCart(userId)
+        console.log('Fetching cart from server...');
 
-        if (carts.length > 0) {
-            const serverCart = carts[0];
-            const userCart = {
-                items: serverCart.items || [],
-                totalPrice: serverCart.totalPrice || 0,
-                totalQuantity: serverCart.totalQuantity || 0,
-                cartId: serverCart.id,
-                userId: serverCart.userId
-            }
+        const cart = await request('/cart')
 
-            dispatch(cartActions.setCart(userCart));
-        } else {
-            dispatch(cartActions.setCart({
-                items: [],
-                totalPrice: 0,
-                totalQuantity: 0,
-                cartId: null,
-                userId
-            }));
-        }
+        console.log('Cart from server:', {
+            itemsCount: cart.items?.length || 0,
+            userId: cart.userId
+        });
 
+
+        dispatch(cartActions.setCart({
+            items: cart.items || [],
+            totalPrice: cart.totalPrice || 0,
+            totalQuantity: cart.totalQuantity || 0,
+            cartId: cart.id,
+            userId: cart.userId
+        }));
     } catch (error) {
-        console.log(error);
-        throw error
+        console.log("Корзина не нацдена", error);
+        dispatch(cartActions.setCart({
+            items: [],
+            totalPrice: 0,
+            totalQuantity: 0,
+            cartId: null,
+            userId: null
+        }))
     }
 }
 
-export const saveCartToServer = async (cartData) => {
-    try {
-        if (cartData.cartId) {
-            const response = await cartApi.updateCart(cartData.cartId, cartData);
-            return response;
-        } else {
-            const response = await cartApi.createCart({
-                ...cartData,
-                updatedAt: new Date().toISOString()
-            });
-            return response;
-        }
-    } catch (error) {
-        console.error("Ошибка при сохранении корзины:", error);
-        throw error;
-    }
+export const addItemToCartServer = (productId, quantity = 1) => async (dispatch) => {
+   try {
+    const cart = await request('/cart/items', 'POST', { productId, quantity })
+    dispatch(cartActions.setCart({
+        items: cart.items || [],
+        totalPrice: cart.totalPrice || 0,
+        totalQuantity: cart.totalQuantity || 0,
+        cartId: cart.id,
+        userId: cart.userId
+    }))
+   } catch (error) {
+    console.log('Ошибка добавления в корзину', error);
+    throw error;
+   }
 };
 
-export const clearServerCart = (cartId) => async () => {
+export const updateQuantityServer = (productId, quantity) => async (dispatch) => {
     try {
-        if (cartId) {
-            await cartApi.deleteCart(cartId)
-        }
+        const cart = await request(`/cart/items/${productId}`, "PATCH", { quantity });
+        dispatch(cartActions.setCart({
+            items: cart.items || [],
+            totalPrice: cart.totalPrice || 0,
+            totalQuantity: cart.totalQuantity || 0,
+            cartId: cart.id,
+            userId: cart.userId
+        }))
     } catch (error) {
-        console.log(error);
+        console.log('Ошибка обновления корзины', error);
+        throw error;
+    }
+}
+
+export const removeItemFromCartServer = (productId) => async (dispatch) => {
+    try {
+        const cart = await request(`/cart/items/${productId}`, 'DELETE');
+        dispatch(cartActions.setCart({
+            items: cart.items || [],
+            totalPrice: cart.totalPrice || 0,
+            totalQuantity: cart.totalQuantity || 0,
+            cartId: cart.id,
+            userId: cart.userId
+        }))
+    } catch (error) {
+        console.log('Ошибка удаления из корзины', error);
+        throw error;
+    }
+}
+
+export const clearServerCart = () => async (dispatch) => {
+    try {
+        const cart = await request('/cart', "DELETE")
+        dispatch(cartActions.setCart({
+            items: cart.items || [],
+            totalPrice: cart.totalPrice || 0,
+            totalQuantity: cart.totalQuantity || 0,
+            cartId: cart.id,
+            userId: cart.userId
+        }))
+    } catch (error) {
+        console.log('Ошибкв очистки корзины', error);
+        throw error;
+    }
+}
+
+export const makeOrder = () => async (dispatch) => {
+    try {
+
+
+        const response = await request('/cart/order', "POST")
+        dispatch(cartActions.setCart({
+            items: [],
+            totalPrice: 0,
+            totalQuantity: 0,
+            cartId: null,
+            userId: null
+        }))
+
+        return response
+
+    } catch (error) {
+        console.log('Ошибка оформления заказа', error);
         throw error;
     }
 }

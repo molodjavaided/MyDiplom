@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { ControlPanel, Logo } from "./components";
 import { Link } from "react-router-dom";
 import { ROLEID } from "../../constants/role-id";
+import { ProtectedRoute } from "../protected-route/protected-route";
 
 const HeaderContainer = ({ className }) => {
   return (
@@ -17,10 +18,9 @@ const HeaderContainer = ({ className }) => {
               <Link to="/">Главная</Link>
             </li>
             <li>
-              <Link to="/admin">Админ Панель</Link>
-            </li>
-            <li>
-              <Link to="/admin">О нас</Link>
+              <ProtectedRoute access={[ROLEID.ADMIN]}>
+                <Link to="/admin">Админ Панель</Link>
+              </ProtectedRoute>
             </li>
           </ul>
         </nav>

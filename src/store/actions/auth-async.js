@@ -7,25 +7,15 @@ import { fetchUserCart } from "./cart-async"
 export const authUser = (login, password) => async (dispatch) => {
     dispatch(authActions.authLoginStart())
     try {
-        const users = await request(`/users?login=${login}`)
+        const response = await request('/auth/login', "POST", { login, password });
 
-        if (users.length === 0) {
-            throw new Error('Пользователь с таким логином не найден')
+        if (response.userData) {
+            dispatch(authActions.authLoginSuccess(response.userData));
+            await dispatch(fetchUserCart())
+        } else {
+            throw new Error(response.message || "Ошибка входа")
         }
-
-        const user = users[0];
-
-        if (user.password !== password) {
-            throw new Error('Неверный пароль')
-        }
-
-        localStorage.setItem('user', JSON.stringify(user));
-        dispatch(authActions.authLoginSuccess(user));
-
-        await dispatch(fetchUserCart(user.id))
-
     } catch (error) {
-        console.error('Auth error:', error); // для отладки
         dispatch(authActions.authLoginError(error.message))
     }
 }
@@ -34,34 +24,15 @@ export const registerUser = (login, password) => async (dispatch) => {
     dispatch(authActions.authRegisterStart())
 
     try {
-        const freeLogin = await request(`/users?login=${login}`)
+         const response = await request('/auth/register', "POST", { login, password });
 
-        if (freeLogin.length > 0) {
-            throw new Error('Логин уже занят')
+        if (response.userData) {
+            dispatch(authActions.authRegisterSuccess(response.userData))
+            await dispatch(fetchUserCart())
+            return response.userData
+        } else {
+            throw new Error(response.message || "Ошибка регистрации")
         }
-
-        const newUser = {
-            login,
-            password,
-            role: ROLEID.USER,
-            createdAt: new Date().toISOString()
-        }
-
-        const createdUser = await request('/users', "POST", newUser)
-
-        localStorage.setItem('user', JSON.stringify(createdUser))
-
-        dispatch(authActions.authRegisterSuccess(createdUser))
-
-        dispatch(cartActions.setCart({
-            items: [],
-            totalPrice: 0,
-            totalQuantity: 0,
-            cartId: null,
-            userId: createdUser.id
-        }))
-
-        return createdUser
     } catch (error) {
         const errorMessage = error.message || "Ошибка при регистрации"
         dispatch(authActions.authRegisterError(errorMessage))
@@ -71,8 +42,11 @@ export const registerUser = (login, password) => async (dispatch) => {
 
 export const logoutUser = () => async (dispatch) => {
     try {
+        await request('/auth/logout', "POST")
 
-
+    } catch (error) {
+        console.log('Ошибка при выходе:', error.message);
+    } finally {
         localStorage.removeItem('user');
         sessionStorage.removeItem('user');
 
@@ -85,24 +59,25 @@ export const logoutUser = () => async (dispatch) => {
         }))
 
         dispatch(authActions.logout())
-
-    } catch (error) {
-        console.log(error);
     }
 }
 
 
 export const checkAuth = () => async (dispatch) => {
-    const savedUser = localStorage.getItem('user') || sessionStorage.getItem('user')
-
-    if (savedUser) {
-        try {
-            const user = JSON.parse(savedUser)
-            dispatch(authActions.authLoginSuccess(user))
-
-            await dispatch(fetchUserCart(user.id))
-        } catch (error) {
-            console.log(error);
+    try {
+        const response = await request('/auth/me')
+        if (response.user) {
+            dispatch(authActions.authLoginSuccess(response.user))
+            await dispatch(fetchUserCart())
+        } else {
+            localStorage.removeItem('user');
+            sessionStorage.removeItem('user');
+            dispatch(authActions.logout());
         }
+    } catch (error) {
+        console.log("Пользователь не авторизован", error.message);
+        localStorage.removeItem('user');
+        sessionStorage.removeItem('user');
+        dispatch(authActions.logout());
     }
 }
